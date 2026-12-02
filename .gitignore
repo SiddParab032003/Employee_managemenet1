@@ -1,0 +1,23 @@
+# Python
+**/__pycache__/
+*.py[cod]
+backend/venv/
+.venv/
+venv/
+
+# Frontend build and dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Local secrets and environment files
+.env
+.env.*
+!**/.env.example
+backend/.env
+frontend/.env
+
+# Local editor and OS files
+.DS_Store
+.vscode/
+.idea/
+*.save

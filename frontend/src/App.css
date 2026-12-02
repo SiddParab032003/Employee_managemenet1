@@ -1,0 +1,311 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #263445;
+}
+
+.app-container {
+  min-height: 100vh;
+}
+
+.header {
+  background: #ffffff;
+  padding: 25px 5%;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header h1 {
+  font-size: 27px;
+  color: #1e293b;
+}
+
+.header p {
+  margin-top: 7px;
+  color: #64748b;
+}
+
+.main-content {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 0 25px;
+}
+
+.summary-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 260px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.summary-card p {
+  color: #64748b;
+}
+
+.summary-card h2 {
+  font-size: 32px;
+  margin-top: 12px;
+  color: #2563eb;
+}
+
+.employee-icon {
+  font-size: 35px;
+}
+
+.search-section,
+.employee-details,
+.table-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.search-section h2,
+.employee-details h2,
+.table-section h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.search-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-controls input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  width: 260px;
+  font-size: 15px;
+}
+
+.search-controls select,
+.id-search input,
+.employee-form input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  min-height: 43px;
+  font: inherit;
+}
+
+.section-heading,
+.directory-actions,
+.id-search,
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.id-search {
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+.id-search label,
+.employee-form label {
+  display: grid;
+  gap: 6px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.id-search input {
+  width: 180px;
+}
+
+.add-employee-panel {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.add-employee-panel h3 {
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.employee-form input {
+  width: 100%;
+  background: white;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.directory-actions button,
+.form-actions button,
+.id-search button {
+  min-height: 42px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.secondary-button {
+  background: #475569;
+}
+
+.secondary-button:hover {
+  background: #334155;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 830px;
+}
+
+th {
+  background: #f1f5f9;
+  color: #475569;
+  text-align: left;
+}
+
+th, td {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+tr:hover {
+  background: #f8fafc;
+}
+
+tr.selected-row {
+  background: #eff6ff;
+}
+
+.employee-details {
+  line-height: 2;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 15px;
+}
+
+.loading {
+  margin-top: 15px;
+  color: #2563eb;
+}
+
+.eyebrow {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    width: 100%;
+  }
+
+  .search-controls input {
+    width: 100%;
+  }
+
+  .header,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .directory-actions {
+    width: 100%;
+  }
+
+  .id-search {
+    align-items: flex-end;
+  }
+
+  .id-search label {
+    flex: 1;
+  }
+
+  .id-search input {
+    width: 100%;
+  }
+}
