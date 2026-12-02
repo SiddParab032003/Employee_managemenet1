@@ -1,6 +1,6 @@
 import { formatSalary, getInitials } from './employeeUtils.js'
 
-export default function EmployeeDetails({ selectedEmployeeId, result }) {
+export default function EmployeeDetails({ selectedEmployeeId, result, actionError, actionPending, onEdit, onDelete }) {
 	if (selectedEmployeeId === null) return null
 
 	return (
@@ -25,6 +25,15 @@ export default function EmployeeDetails({ selectedEmployeeId, result }) {
 						<div><dt>Salary</dt><dd>{formatSalary(result.employee.salary)}</dd></div>
 						<div><dt>Employee ID</dt><dd>#{result.employee.id}</dd></div>
 					</dl>
+					{actionError && <p className="error" role="alert">{actionError}</p>}
+					<div className="profile-actions">
+						<button type="button" className="secondary-button" onClick={() => onEdit(result.employee)} disabled={actionPending}>
+							Edit employee
+						</button>
+						<button type="button" className="danger-button" onClick={() => onDelete(result.employee)} disabled={actionPending}>
+							{actionPending ? 'Deleting…' : 'Delete employee'}
+						</button>
+					</div>
 				</>
 			)}
 		</section>

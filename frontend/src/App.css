@@ -167,6 +167,17 @@ body {
   background: white;
 }
 
+.employee-form input[aria-invalid="true"],
+.id-search input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 400;
+}
+
 .form-actions {
   justify-content: flex-end;
   margin-top: 16px;
@@ -203,6 +214,21 @@ button:hover {
 
 .secondary-button:hover {
   background: #334155;
+}
+
+.danger-button {
+  background: #b42318;
+}
+
+.danger-button:hover {
+  background: #912018;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .table-wrapper {

@@ -15,8 +15,12 @@ function App() {
 	const [employeeDetailsResult, setEmployeeDetailsResult] = useState(null)
 	const [search, setSearch] = useState('')
 	const [employeeIdQuery, setEmployeeIdQuery] = useState('')
+	const [employeeIdError, setEmployeeIdError] = useState('')
 	const [department, setDepartment] = useState('all')
 	const [showEmployeeForm, setShowEmployeeForm] = useState(false)
+	const [editingEmployee, setEditingEmployee] = useState(null)
+	const [employeeActionError, setEmployeeActionError] = useState('')
+	const [employeeActionPending, setEmployeeActionPending] = useState(false)
 	const [loading, setLoading] = useState(true)
 	const [error, setError] = useState('')
 
@@ -114,7 +118,18 @@ function App() {
 	function findEmployeeById(event) {
 		event.preventDefault()
 		const employeeId = Number(employeeIdQuery)
-		if (Number.isInteger(employeeId) && employeeId > 0) setSelectedEmployeeId(employeeId)
+		if (!Number.isSafeInteger(employeeId) || employeeId < 1 || employeeId > 2_147_483_647) {
+			setEmployeeIdError('Enter a whole employee ID from 1 to 2,147,483,647.')
+			return
+		}
+		setEmployeeIdError('')
+		selectEmployee(employeeId)
+	}
+
+	function selectEmployee(employeeId) {
+		setEditingEmployee(null)
+		setEmployeeActionError('')
+		setSelectedEmployeeId(employeeId)
 	}
 
 	function handleEmployeeCreated(employee) {
@@ -123,6 +138,34 @@ function App() {
 		setDepartment('all')
 		setShowEmployeeForm(false)
 		setSelectedEmployeeId(employee.id)
+	}
+
+	function handleEmployeeUpdated(employee) {
+		setEmployees((currentEmployees) => currentEmployees.map((item) => item.id === employee.id ? employee : item))
+		setEmployeeDetailsResult({ id: employee.id, employee })
+		setEditingEmployee(null)
+		setSelectedEmployeeId(employee.id)
+	}
+
+	async function handleEmployeeDelete(employee) {
+		if (!window.confirm(`Delete ${employee.name}? This action cannot be undone.`)) return
+
+		setEmployeeActionPending(true)
+		setEmployeeActionError('')
+		try {
+			const response = await fetch(`${API_URL}/employees/${employee.id}`, { method: 'DELETE' })
+			const result = await response.json().catch(() => ({}))
+			if (!response.ok) throw new Error(result.detail || `Could not delete employee (HTTP ${response.status}).`)
+
+			setEmployees((currentEmployees) => currentEmployees.filter((item) => item.id !== employee.id))
+			setEmployeeDetailsResult(null)
+			setSelectedEmployeeId(null)
+			setEditingEmployee(null)
+		} catch (requestError) {
+			setEmployeeActionError(requestError.message || 'Unable to delete employee.')
+		} finally {
+			setEmployeeActionPending(false)
+		}
 	}
 
 	return (
@@ -136,15 +179,30 @@ function App() {
 						department={department}
 						search={search}
 						employeeIdQuery={employeeIdQuery}
+						employeeIdError={employeeIdError}
 						loading={loading}
 						shownCount={filteredEmployees.length}
 						showEmployeeForm={showEmployeeForm}
 						onDepartmentChange={setDepartment}
 						onSearchChange={setSearch}
-						onEmployeeIdQueryChange={setEmployeeIdQuery}
+						onEmployeeIdQueryChange={(value) => {
+							setEmployeeIdQuery(value)
+							setEmployeeIdError('')
+						}}
 						onFindById={findEmployeeById}
-						onToggleEmployeeForm={() => setShowEmployeeForm((visible) => !visible)}
+						onToggleEmployeeForm={() => {
+							setEditingEmployee(null)
+							setShowEmployeeForm((visible) => !visible)
+						}}
 					/>
+					{editingEmployee && (
+						<EmployeeForm
+							apiUrl={API_URL}
+							employee={editingEmployee}
+							onUpdated={handleEmployeeUpdated}
+							onCancel={() => setEditingEmployee(null)}
+						/>
+					)}
 					{showEmployeeForm && (
 						<EmployeeForm
 							apiUrl={API_URL}
@@ -159,11 +217,22 @@ function App() {
 						error={error}
 						apiUrl={API_URL}
 						selectedEmployeeId={selectedEmployeeId}
-						onSelect={setSelectedEmployeeId}
+						onSelect={selectEmployee}
 						onRetry={refreshEmployees}
 					/>
 				</section>
-				<EmployeeDetails selectedEmployeeId={selectedEmployeeId} result={selectedEmployeeResult} />
+				<EmployeeDetails
+					selectedEmployeeId={selectedEmployeeId}
+					result={selectedEmployeeResult}
+					actionError={employeeActionError}
+					actionPending={employeeActionPending}
+					onEdit={(employee) => {
+						setEmployeeActionError('')
+						setShowEmployeeForm(false)
+						setEditingEmployee(employee)
+					}}
+					onDelete={handleEmployeeDelete}
+				/>
 			</main>
 		</div>
 	)

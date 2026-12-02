@@ -3,6 +3,7 @@ export default function EmployeeDirectoryControls({
 	department,
 	search,
 	employeeIdQuery,
+	employeeIdError,
 	loading,
 	shownCount,
 	showEmployeeForm,
@@ -54,12 +55,16 @@ export default function EmployeeDirectoryControls({
 					<input
 						type="number"
 						min="1"
+						max="2147483647"
 						step="1"
 						placeholder="Employee ID"
 						value={employeeIdQuery}
+						aria-invalid={Boolean(employeeIdError)}
+						aria-describedby={employeeIdError ? 'employee-id-error' : undefined}
 						onChange={(event) => onEmployeeIdQueryChange(event.target.value)}
 						required
 					/>
+					{employeeIdError && <small id="employee-id-error" className="field-error">{employeeIdError}</small>}
 				</label>
 				<button type="submit">Find by ID</button>
 			</form>
